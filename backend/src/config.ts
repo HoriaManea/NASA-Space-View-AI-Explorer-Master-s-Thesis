@@ -1,4 +1,4 @@
-import z = require("zod");
+const z = require("zod");
 
 const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(8000),
