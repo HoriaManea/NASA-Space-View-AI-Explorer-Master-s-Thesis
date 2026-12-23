@@ -1,5 +1,5 @@
 const mongodb = require("mongodb");
-const config = require("config");
+const config = require("./config");
 
 import type { Collection } from "mongodb";
 import type { UserDoc } from "./types/models";
@@ -16,7 +16,7 @@ async function initDb(): Promise<void> {
   await client.connect();
   const database = client.db(config.dbName);
 
-  const users = database.collections("users");
+  const users = database.collection("users");
 
   await users.createIndex({ email: 1 }, { unique: true });
 
