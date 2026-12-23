@@ -1,7 +1,7 @@
 export interface UserDoc {
-  _id: string;
+  _id: Date;
   email: string;
   passwordHash: string;
-  isActive: string;
-  createdAt: string;
+  isActive: boolean;
+  createdAt: Date;
 }
