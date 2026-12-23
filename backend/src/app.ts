@@ -1,11 +1,29 @@
 const express = require("express");
+const config = require("./config");
+const db = require("./db");
+const authRouter = require("./routes/auth");
+
+import type { Request, Response } from "express";
+
 const app = express();
-const port = 8000;
+
+app.use(express.json({ limit: "10kb" }));
 
 app.get("/", (req: Request, res: Response) => {
-  res.send("Hello World!");
+  res.json({ message: "Salut!" });
 });
 
-app.listen(port, () => {
-  console.log(`Express.js server listening on port ${port}`);
+app.use("auth", authRouter);
+
+async function main(): Promise<void> {
+  await db.initDb();
+
+  app.listen(config.port, () => {
+    console.log(`API pornit pe http://localhost:${config.port}`);
+  });
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
 });
