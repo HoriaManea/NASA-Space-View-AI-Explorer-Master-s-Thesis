@@ -4,4 +4,4 @@ async function hashPassword(plainPassword: string): Promise<string> {
   return argon2.hashPassword(plainPassword);
 }
 
-module.exports(hashPassword);
+module.exports = { hashPassword };
