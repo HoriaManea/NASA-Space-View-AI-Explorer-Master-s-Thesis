@@ -14,3 +14,10 @@ export const registerSchema = z.object({
   email: emailField,
   password: newPasswordField,
 });
+
+export const registerFormSchema = registerSchema
+  .extend({ confirmPassword: z.string("Confirm your password") })
+  .refine((v) => v.password === v.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
